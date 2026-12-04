@@ -1,4 +1,6 @@
 from datetime import datetime
+from pathlib import Path
+
 import cv2 as cv
 import os
 
@@ -7,6 +9,8 @@ def process_sign(frame):
         return
     try:
         dt = datetime.now()
+        if not Path(f"{os.getcwd()}/captures").exists():
+            os.mkdir(f"{os.getcwd()}/captures")
         cv.imwrite(f"{os.getcwd()}/captures/img-{dt.strftime("%H_%M_%S-%d_%m_%Y")}.png", frame)
     except Exception as e:
         print(e)
